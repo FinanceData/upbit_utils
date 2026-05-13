@@ -1,0 +1,19 @@
+[project]
+name = "upbit-utils"
+version = "0.1.0"
+description = "업비트 API를 쉽게 사용할 수 있도록 도와주는 유틸리티 모듈"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "requests>=2.32",
+    "pandas>=2.2",
+    "PyJWT>=2.10",
+    "click>=8.1",
+]
+
+[project.scripts]
+upbit = "upbit_utils.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
