@@ -1,17 +1,11 @@
 # UPBIT_UTILS
-업비트 API를 쉽게 사용할 수 있도록 도와주는 모듈
-
-사용법:
-```
-git clone https://gist.github.com/a9eabe0567c2515bab59370a75e8933f.git upbit_utils
-```
 
 ## CLI 사용법
 패키지를 설치하면 `upbit` 명령으로 사용할 수 있습니다.
 
+
 ```bash
-uv sync
-uv run upbit --help
+uv tool install upbit_utils
 ```
 
 설치된 환경에서는 바로 실행할 수 있습니다. Python API 예시와 대응되는 CLI 명령은 다음과 같습니다.
@@ -70,6 +64,14 @@ upbit losscut --markets KRW-BTC,KRW-ETH --loss -0.03
 `order_closed()`에 직접 대응되는 CLI 명령은 아직 없습니다. 체결 완료 주문은 `upbit orders --state done`, 취소 주문은 `upbit orders --state cancel`로 조회합니다.
 
 주문, 취소, 손절 명령은 실행 전 확인 프롬프트가 표시됩니다.
+
+
+## 업비트 API
+
+사용법:
+```
+git clone https://github.com/FinanceData/upbit_utils.git
+```
 
 ## Quick Start
 ```python
