@@ -35,7 +35,14 @@ upbit price KRW-BTC,KRW-ETH
 upbit price
 ```
 
-계좌/주문 명령은 `UPBIT_ACCESS_KEY`, `UPBIT_SECRET_KEY` 환경 변수가 필요합니다.
+계좌/주문 명령은 `UPBIT_ACCESS_KEY`, `UPBIT_SECRET_KEY`가 필요합니다.
+프로젝트 루트 또는 현재 실행 경로의 `.env` 파일에 작성하거나 환경 변수로 설정할 수 있습니다.
+
+```bash
+# .env 파일 생성 예시
+UPBIT_ACCESS_KEY=your_access_key
+UPBIT_SECRET_KEY=your_secret_key
+```
 
 ```bash
 # 잔고 조회: upbit.balance()

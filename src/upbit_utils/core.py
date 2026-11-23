@@ -7,6 +7,28 @@ import pandas as pd
 import os, uuid, jwt, hashlib
 from urllib.parse import urlencode
 from datetime import datetime, timedelta
+from dotenv import load_dotenv, find_dotenv
+
+# .env 파일에서 환경변수 로드
+load_dotenv(find_dotenv(usecwd=True))
+
+
+def _get_api_keys():
+    """
+    UPBIT_ACCESS_KEY, UPBIT_SECRET_KEY를 환경변수 또는 .env 파일에서 가져옵니다.
+    """
+    access_key = os.environ.get('UPBIT_ACCESS_KEY')
+    secret_key = os.environ.get('UPBIT_SECRET_KEY')
+    if not access_key or not secret_key:
+        # 혹시 런타임 중 .env 파일이 생성/변경되었을 경우를 대비해 다시 탐색
+        load_dotenv(find_dotenv(usecwd=True))
+        access_key = os.environ.get('UPBIT_ACCESS_KEY')
+        secret_key = os.environ.get('UPBIT_SECRET_KEY')
+
+    if not access_key or not secret_key:
+        print('Invalid access key or secret key. Set UPBIT_ACCESS_KEY and UPBIT_SECRET_KEY in .env or environment variable.')
+        return None, None
+    return access_key, secret_key
 
 def coin_list():
     '''
@@ -95,11 +117,8 @@ def balance():
     잔고를 조회합니다
     :return:
     '''
-    try:
-        access_key = os.environ['UPBIT_ACCESS_KEY']
-        secret_key = os.environ['UPBIT_SECRET_KEY']
-    except KeyError as e:
-        print('Invalid access key or secret key. set environ variable.', e)
+    access_key, secret_key = _get_api_keys()
+    if not access_key or not secret_key:
         return None
 
     payload = {
@@ -135,11 +154,8 @@ def order(market, volume, price, side='ask', ord_type='limit'):
     :param ord_type: 주문형태 'limit'=지정가
     :return:
     '''
-    try:
-        access_key = os.environ['UPBIT_ACCESS_KEY']
-        secret_key = os.environ['UPBIT_SECRET_KEY']
-    except KeyError as e:
-        print('Invalid access key or secret key. set environ variable.', e)
+    access_key, secret_key = _get_api_keys()
+    if not access_key or not secret_key:
         return None
     
     query = {
@@ -177,11 +193,8 @@ def order_list(market=None, state='wait'):
     :param state: 'wait'=대기(default), 'watch'=예약주문대기, 'done'=전체체결완료, 'cancel'=주문 취소
     :return:
     '''
-    try:
-        access_key = os.environ['UPBIT_ACCESS_KEY']
-        secret_key = os.environ['UPBIT_SECRET_KEY']
-    except KeyError as e:
-        print('Invalid access key or secret key. set environ variable.', e)
+    access_key, secret_key = _get_api_keys()
+    if not access_key or not secret_key:
         return None
 
     query = {
@@ -218,11 +231,8 @@ def order_cancel(uid):
     :return: 처리 결과
     :rtype: dict
     '''
-    try:
-        access_key = os.environ['UPBIT_ACCESS_KEY']
-        secret_key = os.environ['UPBIT_SECRET_KEY']
-    except KeyError as e:
-        print('Invalid access key or secret key. set environ variable.', e)
+    access_key, secret_key = _get_api_keys()
+    if not access_key or not secret_key:
         return None
 
     query = {'uuid': uid,}
