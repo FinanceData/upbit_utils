@@ -29,3 +29,5 @@ __all__ = [
     "order_cancel",
     "loss_cut",
 ]
+
+__version__ = "0.1.1"

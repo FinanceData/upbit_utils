@@ -27,7 +27,7 @@ def _print_json(data) -> None:
 
 # ── 루트 그룹 ──────────────────────────────────────────────
 @click.group()
-@click.version_option(version="0.1.0", prog_name="upbit")
+@click.version_option(version="0.1.1", prog_name="upbit")
 def cli():
     """업비트 API CLI 도구"""
     pass
